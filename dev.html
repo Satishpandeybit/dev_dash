@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productivity Hub</title>
+
+<style>
+
+/* GLOBAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+min-height:100vh;
+}
+
+header{
+background:#1e293b;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+font-size:24px;
+}
+
+button{
+padding:8px 14px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#3b82f6;
+color:white;
+}
+
+.container{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:none;
+}
+
+/* TODO */
+
+.todo-list li{
+margin:5px 0;
+display:flex;
+justify-content:space-between;
+background:#334155;
+padding:6px;
+border-radius:5px;
+}
+
+/* NOTES */
+
+.notes-area{
+height:100px;
+}
+
+/* CLOCK */
+
+.clock{
+font-size:30px;
+text-align:center;
+margin-top:10px;
+}
+
+/* CALCULATOR */
+
+.calc input{
+margin-bottom:10px;
+}
+
+/* QUOTE */
+
+.quote{
+font-style:italic;
+margin-top:10px;
+}
+
+/* WEATHER */
+
+.weather p{
+margin:4px 0;
+}
+
+/* LIGHT THEME */
+
+.light{
+background:#f1f5f9;
+color:black;
+}
+
+.light .card{
+background:white;
+}
+
+footer{
+text-align:center;
+padding:20px;
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🚀 Productivity Hub</h1>
+
+<div>
+<button onclick="toggleTheme()">Toggle Theme</button>
+</div>
+
+</header>
+
+<div class="container">
+
+<!-- PROFILE -->
+
+<div class="card">
+
+<h2>👤 Profile</h2>
+
+<p>Name: Satish Pandey</p>
+<p>Role: Web Developer</p>
+<p>Skills: HTML CSS JavaScript</p>
+
+</div>
+
+<!-- CLOCK -->
+
+<div class="card">
+
+<h2>⏰ Live Clock</h2>
+
+<div class="clock" id="clock"></div>
+
+</div>
+
+<!-- TODO -->
+
+<div class="card">
+
+<h2>📌 Todo List</h2>
+
+<input id="todoInput" placeholder="Add task">
+
+<button onclick="addTodo()">Add Task</button>
+
+<ul id="todoList" class="todo-list"></ul>
+
+</div>
+
+<!-- NOTES -->
+
+<div class="card">
+
+<h2>📝 Notes</h2>
+
+<textarea id="noteInput" class="notes-area"></textarea>
+
+<button onclick="saveNote()">Save Note</button>
+
+<p id="savedNote"></p>
+
+</div>
+
+<!-- CALCULATOR -->
+
+<div class="card calc">
+
+<h2>🧮 Calculator</h2>
+
+<input id="num1" placeholder="Number 1">
+
+<input id="num2" placeholder="Number 2">
+
+<button onclick="calculate('+')">Add</button>
+
+<button onclick="calculate('-')">Subtract</button>
+
+<button onclick="calculate('*')">Multiply</button>
+
+<button onclick="calculate('/')">Divide</button>
+
+<p id="result"></p>
+
+</div>
+
+<!-- QUOTES -->
+
+<div class="card">
+
+<h2>💡 Random Quote</h2>
+
+<p class="quote" id="quote"></p>
+
+<button onclick="newQuote()">New Quote</button>
+
+</div>
+
+<!-- WEATHER -->
+
+<div class="card weather">
+
+<h2>🌦 Weather (Demo)</h2>
+
+<p>City: Delhi</p>
+<p>Temperature: 30°C</p>
+<p>Condition: Sunny</p>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="card">
+
+<h2>🔎 Quick Search</h2>
+
+<input id="searchInput" placeholder="Search Google">
+
+<button onclick="searchWeb()">Search</button>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>Made with ❤️ by Satish</p>
+
+</footer>
+
+<script>
+
+/* THEME */
+
+function toggleTheme(){
+
+document.body.classList.toggle("light")
+
+}
+
+/* CLOCK */
+
+function updateClock(){
+
+let now=new Date()
+
+let time=now.toLocaleTimeString()
+
+document.getElementById("clock").textContent=time
+
+}
+
+setInterval(updateClock,1000)
+
+/* TODO */
+
+function addTodo(){
+
+let input=document.getElementById("todoInput")
+
+let li=document.createElement("li")
+
+li.textContent=input.value
+
+let del=document.createElement("button")
+
+del.textContent="X"
+
+del.onclick=function(){
+
+li.remove()
+
+}
+
+li.appendChild(del)
+
+document.getElementById("todoList").appendChild(li)
+
+input.value=""
+
+}
+
+/* NOTES */
+
+function saveNote(){
+
+let note=document.getElementById("noteInput").value
+
+localStorage.setItem("note",note)
+
+document.getElementById("savedNote").textContent=note
+
+}
+
+window.onload=function(){
+
+let note=localStorage.getItem("note")
+
+if(note){
+
+document.getElementById("savedNote").textContent=note
+
+}
+
+}
+
+/* CALCULATOR */
+
+function calculate(op){
+
+let a=parseFloat(document.getElementById("num1").value)
+
+let b=parseFloat(document.getElementById("num2").value)
+
+let res=0
+
+if(op=="+") res=a+b
+
+if(op=="-") res=a-b
+
+if(op=="*") res=a*b
+
+if(op=="/") res=a/b
+
+document.getElementById("result").textContent="Result: "+res
+
+}
+
+/* QUOTES */
+
+let quotes=[
+
+"Stay hungry stay foolish",
+
+"Code is like humor",
+
+"First solve problem then write code",
+
+"Simplicity is the soul of efficiency",
+
+"Programs must be written for people"
+
+]
+
+function newQuote(){
+
+let q=quotes[Math.floor(Math.random()*quotes.length)]
+
+document.getElementById("quote").textContent=q
+
+}
+
+newQuote()
+
+/* SEARCH */
+
+function searchWeb(){
+
+let q=document.getElementById("searchInput").value
+
+window.open("https://www.google.com/search?q="+q)
+
+}
+
+</script>
+
+</body>
+</html>
